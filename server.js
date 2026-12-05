@@ -1,5 +1,6 @@
 import express from 'express';
 import multer from 'multer';
+import ffmpegPath from 'ffmpeg-static';
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
@@ -131,7 +132,12 @@ app.listen(port, () => {
 
 function runFfmpeg(args) {
   return new Promise((resolve, reject) => {
-    const process = spawn('ffmpeg', args, { stdio: ['ignore', 'ignore', 'pipe'] });
+    if (!ffmpegPath) {
+      reject(new Error('No se encontró el binario de FFmpeg. Ejecuta npm install de nuevo.'));
+      return;
+    }
+
+    const process = spawn(ffmpegPath, args, { stdio: ['ignore', 'ignore', 'pipe'] });
     let stderr = '';
     process.stderr.setEncoding('utf8');
     process.stderr.on('data', (chunk) => { stderr += chunk; });
