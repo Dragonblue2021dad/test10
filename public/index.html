@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101117" />
+    <meta name="description" content="Convierte tus videos largos en clips verticales listos para Shorts, Reels y TikTok." />
+    <title>Clipstudio — tus mejores momentos, en vertical</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-glow glow-one"></div>
+    <div class="page-glow glow-two"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Clipstudio inicio"><span class="brand-mark">c</span><span>clipstudio</span></a>
+      <span class="topbar-note"><span class="status-dot"></span> Tu estudio de clips</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="sparkle">✦</span> DE VIDEO LARGO A MOMENTO ESTELAR</div>
+        <h1>Tu próximo clip<br />empieza <span class="gradient-text">aquí.</span></h1>
+        <p class="hero-copy">Convierte cualquier video en un clip vertical que detiene el scroll. Elige el momento, dale forma y compártelo.</p>
+        <div class="platform-pills" aria-label="Formatos compatibles">
+          <span><b class="pill-icon shorts">▶</b> Shorts</span><span><b class="pill-icon reels">◎</b> Reels</span><span><b class="pill-icon tiktok">♪</b> TikTok</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Creador de clips">
+        <div class="form-panel">
+          <div class="panel-heading"><div><span class="step-label">PASO 1</span><h2>Sube tu video</h2></div><div class="upload-icon">↥</div></div>
+          <form id="clip-form">
+            <label class="drop-zone" id="drop-zone" for="video-file">
+              <input id="video-file" name="video" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,video/x-msvideo,video/x-m4v" required />
+              <span class="upload-cloud">↑</span>
+              <strong id="upload-title">Arrastra un video aquí</strong>
+              <span id="upload-subtitle">o <em>explora tus archivos</em></span>
+              <small>MP4, MOV, MKV, WebM, AVI · hasta <span id="max-size">500</span> MB</small>
+            </label>
+
+            <div class="field-grid">
+              <label class="field"><span>Inicio del clip <small>segundos</small></span><input id="start" name="start" type="number" min="0" step="0.1" value="0" /></label>
+              <label class="field"><span>Duración <small>3–90 seg</small></span><input id="duration" name="duration" type="number" min="3" max="90" step="1" value="20" /></label>
+            </div>
+            <label class="field caption-field"><span>Texto en pantalla <small>opcional · máx. 100 caracteres</small></span><input id="caption" name="caption" type="text" maxlength="100" placeholder="Añade una frase para destacar" /></label>
+            <button class="create-button" id="submit-button" type="submit"><span class="button-sparkle">✦</span><span id="button-label">Crear mi clip</span><span class="button-arrow">→</span></button>
+            <p class="privacy-note"><span>⌑</span> Tu video se procesa de forma privada y se elimina al terminar.</p>
+            <div class="error-message" id="error-message" role="alert" hidden></div>
+          </form>
+        </div>
+
+        <div class="preview-panel">
+          <div class="preview-header"><div><span class="step-label">VISTA PREVIA</span><h2>Así se verá tu clip</h2></div><span class="ratio-badge">9:16</span></div>
+          <div class="preview-stage">
+            <div class="phone-frame" id="phone-frame">
+              <div class="preview-placeholder" id="preview-placeholder">
+                <div class="placeholder-art"><span class="art-orbit orbit-a"></span><span class="art-orbit orbit-b"></span><span class="art-play">▶</span><span class="art-star star-a">✦</span><span class="art-star star-b">✧</span></div>
+                <span>Tu próximo momento viral<br />aparecerá aquí</span>
+                <small>Formato vertical · 1080 × 1920</small>
+              </div>
+              <video id="source-preview" controls playsinline hidden></video>
+              <div class="preview-caption" id="preview-caption" hidden></div>
+            </div>
+          </div>
+          <div class="preview-footer"><span class="preview-footer-icon">✦</span><span>Encuentra el momento. <b>Hazlo inolvidable.</b></span></div>
+        </div>
+      </section>
+
+      <section class="result-card" id="result-card" hidden>
+        <div class="result-icon">✓</div><div class="result-copy"><span class="step-label">LISTO PARA PUBLICAR</span><h2>Tu clip ya está aquí.</h2><p>Descárgalo y compártelo donde quieras.</p></div>
+        <a class="download-button" id="download-link" href="#" download>Descargar clip <span>↓</span></a>
+      </section>
+      <p class="bottom-note">Hecho para creadores que siempre tienen algo que contar.</p>
+    </main>
+    <footer><span>clipstudio <span class="footer-dot">·</span> Convierte momentos en movimiento</span><span>Procesamiento local con FFmpeg</span></footer>
+  </body>
+</html>
