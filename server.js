@@ -11,6 +11,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const port = Number.parseInt(process.env.PORT ?? '3000', 10);
 const maxUploadMb = Number.parseInt(process.env.MAX_UPLOAD_MB ?? '500', 10);
+
+if (!Number.isFinite(maxUploadMb) || maxUploadMb <= 0) {
+  throw new Error('MAX_UPLOAD_MB debe ser un número mayor que cero.');
+}
+
 const uploadsDir = path.join(__dirname, 'uploads');
 const outputsDir = path.join(__dirname, 'outputs');
 const publicDir = path.join(__dirname, 'public');
@@ -25,8 +30,8 @@ const upload = multer({
   dest: uploadsDir,
   limits: { fileSize: maxUploadMb * 1024 * 1024, files: 1 },
   fileFilter(_req, file, callback) {
-    const extension = path.extname(file.originalname).toLowerCase();
-    if (!allowedExtensions.has(extension) || !file.mimetype.startsWith('video/')) {
+    const extension = path.extname(file.originalname).toLoweranoCase();
+    if (!allowedExtensions.has(extension)) {
       callback(new Error('Elige un archivo de video compatible (MP4, MOV, MKV, WebM, AVI o M4V).'));
       return;
     }
@@ -119,7 +124,7 @@ app.use((error, _req, res, _next) => {
   }
 
   console.error(error);
-  res.status(500).json({
+  res.status(error.status && error.status >= 400 && error.status < 500 ? error.status : 500).json({
     error: error.message?.includes('ffmpeg')
       ? 'No se pudo procesar el video. Comprueba que FFmpeg esté instalado y que el archivo sea válido.'
       : (error.message || 'Ocurrió un error inesperado.')
@@ -137,12 +142,12 @@ function runFfmpeg(args) {
       return;
     }
 
-    const process = spawn(ffmpegPath, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+    const ffmpegProcess = spawn(ffmpegPath, args, { stdio: ['ignore', 'ignore', 'pipe'] });
     let stderr = '';
-    process.stderr.setEncoding('utf8');
-    process.stderr.on('data', (chunk) => { stderr += chunk; });
-    process.on('error', (error) => reject(new Error(`No se pudo iniciar ffmpeg: ${error.message}`)));
-    process.on('close', (code) => {
+    ffmpegProcess.stderr.setEncoding('utf8');
+    ffmpegProcess.stderr.on('data', (chunk) => { stderr += chunk; });
+    ffmpegProcess.on('error', (error) => reject(new Error(`No se pudo iniciar ffmpeg: ${error.message}`)));
+    ffmpegProcess.on('close', (code) => {
       if (code === 0) resolve();
       else reject(new Error(`ffmpeg terminó con código ${code}: ${stderr.slice(-1500)}`));
     });
